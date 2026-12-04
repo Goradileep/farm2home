@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Spring Boot 4.2 (Spring Framework 7, Hibernate ORM 7, Jakarta EE 11) on Java 17 -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.farm2home</groupId>
+	<artifactId>farm2home-parent</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+	<name>farm2home-parent</name>
+	<description>Farm2Home - farm fresh produce delivered home (microservices)</description>
+
+	<modules>
+		<module>discovery-server</module>
+		<module>api-gateway</module>
+		<module>auth-service</module>
+		<module>product-service</module>
+		<module>order-service</module>
+		<module>delivery_to_home</module>
+		<module>web-ui</module>
+	</modules>
+
+	<properties>
+		<java.version>17</java.version>
+		<!-- Spring Cloud release train that targets Spring Boot 4.2.x -->
+		<spring-cloud.version>2026.0.0</spring-cloud.version>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.cloud</groupId>
+				<artifactId>spring-cloud-dependencies</artifactId>
+				<version>${spring-cloud.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-maven-plugin</artifactId>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+</project>

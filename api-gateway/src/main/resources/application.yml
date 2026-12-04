@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # "lb://<name>" = look the service up in Eureka and load-balance across its instances
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+            - id: product-service
+              uri: lb://product-service
+              predicates:
+                - Path=/api/products/**
+            - id: order-service
+              uri: lb://order-service
+              predicates:
+                - Path=/api/orders/**
+            - id: delivery-service
+              uri: lb://delivery-service
+              predicates:
+                - Path=/api/deliveries/**
+            # Everything else (pages, css, js) goes to the JSP frontend
+            - id: web-ui
+              uri: lb://web-ui
+              order: 1000
+              predicates:
+                - Path=/**
+
+# Secret used to verify login tokens - MUST match farm2home.auth.secret in auth-service
+farm2home:
+  auth:
+    # set FARM2HOME_AUTH_SECRET in production; the fallback is for local development only
+    secret: ${FARM2HOME_AUTH_SECRET:farm2home-dev-secret-change-me-0123456789}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true

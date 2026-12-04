@@ -1,0 +1,20 @@
+# ---- secrets (commit only the *.example copies) ----
+db.properties
+auth-service/sms.properties
+auth-service/password.properties
+
+# ---- build output / local data ----
+target/
+data/
+*.log
+*.class
+
+# ---- IDE / tool files ----
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+.github/modernize/

@@ -1,0 +1,43 @@
+# ==================================================================
+#  Farm2Home - SMS settings for customer OTP login
+#  KEEP THIS FILE PRIVATE (it holds passwords / API keys). Restart auth-service after editing.
+# ==================================================================
+#
+#  Choose ONE provider:
+#    smsgate   -> FREE & open source: "SMS Gateway for Android" app on your own phone sends the SMS
+#                 from its SIM card (https://github.com/capcom6/android-sms-gateway)
+#    2factor   -> https://2factor.in       (India, paid after trial credits)
+#    fast2sms  -> https://www.fast2sms.com  (India, paid)
+#    twilio    -> https://www.twilio.com    (worldwide, paid; trial sends only to verified numbers)
+#    console   -> development only: OTP is printed in the auth-service window, no SMS is sent
+#
+farm2home.sms.provider=console
+
+# ---------- SMS Gateway for Android (FREE) ----------
+# 1. Install the app on an Android phone with a SIM:  https://github.com/capcom6/android-sms-gateway/releases
+#    (or "SMS Gateway for Android" on Google Play), allow it to send SMS.
+# 2a. LOCAL mode (phone + this PC on the same Wi-Fi): turn on "Local Server" in the app and press Start.
+#     The app shows the address, username and password. Example url: http://192.168.1.25:8080
+# 2b. CLOUD mode (works from anywhere): turn on "Cloud Server" in the app and press Start.
+#     url = https://api.sms-gate.app/3rdparty/v1 and use the username/password shown in the app.
+farm2home.sms.smsgate.url=
+farm2home.sms.smsgate.username=
+farm2home.sms.smsgate.password=
+
+# ---------- 2Factor.in ----------
+farm2home.sms.2factor.api-key=
+farm2home.sms.2factor.template-name=
+
+# ---------- Fast2SMS ----------
+farm2home.sms.fast2sms.api-key=
+
+# ---------- Twilio ----------
+farm2home.sms.twilio.account-sid=
+farm2home.sms.twilio.auth-token=
+farm2home.sms.twilio.from=
+
+# ---------- Common ----------
+# Country code put in front of the 10-digit mobile number (smsgate, twilio)
+farm2home.sms.country-code=+91
+# SMS text (smsgate, twilio - 2Factor/Fast2SMS use their own approved OTP templates)
+farm2home.sms.message=Your Farm2Home login OTP is {otp}. It is valid for {minutes} minutes. Do not share it with anyone.

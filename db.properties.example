@@ -1,0 +1,30 @@
+# ==================================================================
+#  Farm2Home - CLOUD DATABASE SETTINGS (shared by product, order and delivery services)
+#  KEEP THIS FILE PRIVATE - it contains your database password.
+#
+#  While the lines below stay commented out (#), every service uses its own local H2 file database.
+#  To use your cloud PostgreSQL: remove the "#" from the lines in STEP 1-3, fill in your values,
+#  then restart the services.
+#
+#  Each service creates and uses its OWN schema inside your database (database-per-service):
+#      product-service  -> schema "products"
+#      order-service    -> schema "orders"
+#      delivery-service -> schema "delivery"
+#  Tables are created automatically by Hibernate (ddl-auto=update).
+# ==================================================================
+
+# ---------- STEP 1: connection (copy host / port / database from your cloud console) ----------
+# Format: jdbc:postgresql://HOST:PORT/DATABASE?sslmode=require
+#spring.datasource.url=jdbc:postgresql://your-host.example.com:5432/your_database?sslmode=require
+#spring.datasource.username=your_username
+#spring.datasource.password=your_password
+
+# ---------- STEP 2: one schema per service ----------
+#spring.jpa.properties.hibernate.default_schema=${farm2home.db.schema}
+#spring.jpa.properties.hibernate.hbm2ddl.create_namespaces=true
+
+# ---------- STEP 3: small connection pools (cloud free tiers limit connections; 3 services x 5 = 15) ----------
+#spring.datasource.hikari.maximum-pool-size=5
+#spring.datasource.hikari.minimum-idle=1
+#spring.datasource.hikari.connection-timeout=20000
+#spring.h2.console.enabled=false

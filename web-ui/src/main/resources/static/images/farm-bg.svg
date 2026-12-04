@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+  <title>Farm landscape with fields, barn, grazing cows and a farmer</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe0f0"/>
+      <stop offset=".55" stop-color="#e9f2e6"/>
+      <stop offset=".8" stop-color="#fbefd2"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="greenRows" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <rect width="34" height="34" fill="#9cc76f"/>
+      <rect width="34" height="12" fill="#85b35a"/>
+    </pattern>
+    <pattern id="wheatRows" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <rect width="30" height="30" fill="#e3c66b"/>
+      <rect width="30" height="10" fill="#d2b055"/>
+    </pattern>
+    <pattern id="soilRows" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <rect width="26" height="26" fill="#a5c97c"/>
+      <rect width="26" height="9" fill="#7fa857"/>
+    </pattern>
+
+    <!-- Grazing cow, faces right, ~170 x 110 -->
+    <symbol id="cow" viewBox="0 0 170 110" overflow="visible">
+      <path d="M22 40 Q8 52 12 78" stroke="#3a3a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="12" cy="80" r="4" fill="#3a3a3a"/>
+      <rect x="32" y="74" width="10" height="32" rx="4" fill="#efeae0"/>
+      <rect x="48" y="76" width="10" height="30" rx="4" fill="#e2dccf"/>
+      <rect x="98" y="74" width="10" height="32" rx="4" fill="#efeae0"/>
+      <rect x="114" y="76" width="10" height="30" rx="4" fill="#e2dccf"/>
+      <rect x="31" y="101" width="12" height="7" rx="2" fill="#4a3b30"/>
+      <rect x="47" y="101" width="12" height="7" rx="2" fill="#4a3b30"/>
+      <rect x="97" y="101" width="12" height="7" rx="2" fill="#4a3b30"/>
+      <rect x="113" y="101" width="12" height="7" rx="2" fill="#4a3b30"/>
+      <rect x="20" y="28" width="116" height="56" rx="26" fill="#f8f5ee"/>
+      <path d="M44 30 C60 26 70 40 62 52 C54 62 38 58 36 46 C35 38 38 32 44 30Z" fill="#2f2f2f"/>
+      <path d="M92 50 C104 44 118 52 116 64 C114 76 98 80 90 72 C84 66 86 54 92 50Z" fill="#2f2f2f"/>
+      <ellipse cx="78" cy="82" rx="10" ry="6" fill="#f0b4aa"/>
+      <path d="M128 40 C140 46 146 62 150 74" stroke="#f8f5ee" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <rect x="138" y="66" width="30" height="34" rx="12" fill="#f8f5ee"/>
+      <path d="M138 66 C146 60 160 60 168 70 L168 80 L138 80Z" fill="#2f2f2f"/>
+      <rect x="140" y="88" width="28" height="15" rx="7" fill="#efb2a6"/>
+      <circle cx="148" cy="95" r="1.8" fill="#8a4a40"/>
+      <circle cx="160" cy="95" r="1.8" fill="#8a4a40"/>
+      <ellipse cx="134" cy="70" rx="10" ry="5" fill="#2f2f2f" transform="rotate(-25 134 70)"/>
+      <path d="M144 64 q-4 -8 2 -12" stroke="#d9cdb2" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M162 64 q4 -8 -2 -12" stroke="#d9cdb2" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="160" cy="76" r="2.2" fill="#fff"/>
+    </symbol>
+
+    <!-- Farmer with turban, kurta and a hoe, ~90 x 200 -->
+    <symbol id="farmer" viewBox="0 0 90 200" overflow="visible">
+      <line x1="74" y1="40" x2="60" y2="196" stroke="#7a5a3a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M52 192 L70 198 L60 186Z" fill="#6d6d6d"/>
+      <rect x="30" y="140" width="12" height="52" rx="5" fill="#efe6d2"/>
+      <rect x="46" y="140" width="12" height="52" rx="5" fill="#e4d9c0"/>
+      <ellipse cx="36" cy="194" rx="9" ry="4" fill="#5b4330"/>
+      <ellipse cx="53" cy="194" rx="9" ry="4" fill="#5b4330"/>
+      <path d="M24 66 Q44 56 64 66 L68 148 Q44 156 20 148Z" fill="#3f73a6"/>
+      <path d="M44 66 L44 110" stroke="#2f5a85" stroke-width="2"/>
+      <path d="M26 72 Q16 100 24 124" stroke="#3f73a6" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <circle cx="24" cy="126" r="6" fill="#b97f52"/>
+      <path d="M62 72 Q72 84 72 98" stroke="#3f73a6" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <circle cx="73" cy="98" r="6" fill="#b97f52"/>
+      <rect x="38" y="54" width="12" height="12" rx="4" fill="#b07448"/>
+      <ellipse cx="44" cy="40" rx="15" ry="17" fill="#c08657"/>
+      <path d="M32 46 Q44 60 56 46 Q56 58 44 60 Q32 58 32 46Z" fill="#3a2b22"/>
+      <path d="M28 34 Q44 10 60 34 Q60 22 44 18 Q28 22 28 34Z" fill="#f3f1ea"/>
+      <path d="M26 34 Q44 26 62 34 L60 30 Q44 22 28 30Z" fill="#e8e2d2"/>
+      <path d="M58 26 Q70 30 66 44" stroke="#f3f1ea" stroke-width="6" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="tree" viewBox="0 0 120 160" overflow="visible">
+      <rect x="54" y="90" width="12" height="70" rx="4" fill="#6b4f35"/>
+      <circle cx="60" cy="62" r="44" fill="#5d8f45"/>
+      <circle cx="30" cy="80" r="30" fill="#6aa04f"/>
+      <circle cx="90" cy="80" r="30" fill="#5d8f45"/>
+      <circle cx="62" cy="34" r="28" fill="#74ab56"/>
+    </symbol>
+  </defs>
+
+  <!-- Sky, sun, clouds, birds -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1240" cy="250" r="230" fill="url(#sunGlow)"/>
+  <circle cx="1240" cy="250" r="72" fill="#ffd56e"/>
+  <g fill="#fff" opacity=".85">
+    <ellipse cx="300" cy="170" rx="90" ry="26"/><ellipse cx="360" cy="150" rx="60" ry="30"/><ellipse cx="250" cy="160" rx="50" ry="22"/>
+    <ellipse cx="880" cy="110" rx="80" ry="22"/><ellipse cx="930" cy="94" rx="50" ry="26"/>
+    <ellipse cx="1480" cy="160" rx="70" ry="20"/><ellipse cx="1520" cy="146" rx="44" ry="22"/>
+  </g>
+  <g stroke="#4f5b52" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6">
+    <path d="M560 210 q12 -12 24 0 q12 -12 24 0"/>
+    <path d="M620 250 q9 -9 18 0 q9 -9 18 0"/>
+    <path d="M1050 190 q10 -10 20 0 q10 -10 20 0"/>
+  </g>
+
+  <!-- Hills -->
+  <path d="M0 520 C200 440 420 470 620 500 C820 530 1020 430 1260 460 C1420 480 1520 450 1600 470 L1600 900 L0 900Z" fill="#b5d39a"/>
+  <path d="M0 585 C260 520 520 560 780 555 C1020 550 1240 505 1600 545 L1600 900 L0 900Z" fill="#94c174"/>
+
+  <!-- Trees on the hills -->
+  <use href="#tree" x="140" y="430" width="120" height="160"/>
+  <use href="#tree" x="235" y="465" width="90" height="120"/>
+  <use href="#tree" x="1430" y="420" width="110" height="146"/>
+  <use href="#tree" x="760" y="470" width="70" height="94"/>
+
+  <!-- Barn and silo -->
+  <g transform="translate(1040 438)">
+    <rect x="-8" y="78" width="200" height="10" fill="#86b266"/>
+    <rect x="132" y="8" width="38" height="78" fill="#dcd5c6"/>
+    <path d="M132 8 Q151 -14 170 8Z" fill="#a9a196"/>
+    <rect x="0" y="34" width="124" height="54" fill="#b8432f"/>
+    <path d="M-10 36 L62 -8 L134 36Z" fill="#7d2c20"/>
+    <rect x="44" y="50" width="36" height="38" fill="#f4ede0"/>
+    <path d="M46 52 L78 86 M78 52 L46 86" stroke="#b8432f" stroke-width="4"/>
+    <rect x="52" y="12" width="20" height="16" fill="#f4ede0"/>
+  </g>
+
+  <!-- Fields -->
+  <path d="M0 640 C300 600 620 610 860 628 L760 780 L0 800Z" fill="url(#greenRows)"/>
+  <path d="M860 628 C1100 600 1340 590 1600 600 L1600 770 L760 780Z" fill="url(#wheatRows)"/>
+  <path d="M0 700 C260 680 520 690 760 700 L760 790 L0 800Z" fill="url(#soilRows)" opacity=".9"/>
+
+  <!-- Fence -->
+  <g stroke="#8a6a45" stroke-width="5" stroke-linecap="round">
+    <line x1="0" y1="742" x2="720" y2="732"/>
+    <line x1="0" y1="762" x2="720" y2="752"/>
+    <g stroke-width="7">
+      <line x1="30" y1="728" x2="30" y2="776"/><line x1="130" y1="726" x2="130" y2="774"/>
+      <line x1="230" y1="724" x2="230" y2="772"/><line x1="330" y1="722" x2="330" y2="770"/>
+      <line x1="430" y1="720" x2="430" y2="768"/><line x1="530" y1="718" x2="530" y2="766"/>
+      <line x1="630" y1="716" x2="630" y2="764"/>
+    </g>
+  </g>
+
+  <!-- Meadow -->
+  <path d="M0 770 C360 730 900 750 1600 725 L1600 900 L0 900Z" fill="#74a653"/>
+  <path d="M0 830 C400 800 1000 820 1600 800 L1600 900 L0 900Z" fill="#669a47"/>
+
+  <!-- Cows -->
+  <use href="#cow" x="1180" y="650" width="110" height="72"/>
+  <use href="#cow" x="90" y="760" width="190" height="124"/>
+  <g transform="translate(560 790) scale(-1 1)">
+    <use href="#cow" x="-170" y="0" width="160" height="104"/>
+  </g>
+
+  <!-- Farmer -->
+  <use href="#farmer" x="1330" y="640" width="105" height="232"/>
+
+  <!-- Grass tufts and flowers -->
+  <g stroke="#4f8a3a" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M40 880 l-6 -18 M44 880 l0 -22 M48 880 l6 -18"/>
+    <path d="M420 870 l-6 -16 M424 870 l0 -20 M428 870 l6 -16"/>
+    <path d="M760 885 l-6 -18 M764 885 l0 -22 M768 885 l6 -18"/>
+    <path d="M1080 872 l-6 -16 M1084 872 l0 -20 M1088 872 l6 -16"/>
+    <path d="M1540 880 l-6 -18 M1544 880 l0 -22 M1548 880 l6 -18"/>
+  </g>
+  <g>
+    <circle cx="330" cy="856" r="5" fill="#ffd56e"/><circle cx="352" cy="868" r="4" fill="#fff"/>
+    <circle cx="905" cy="860" r="5" fill="#f4a3b4"/><circle cx="1225" cy="850" r="4" fill="#ffd56e"/>
+    <circle cx="1252" cy="864" r="5" fill="#fff"/><circle cx="640" cy="872" r="4" fill="#f4a3b4"/>
+  </g>
+</svg>
