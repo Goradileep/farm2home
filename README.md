@@ -65,6 +65,34 @@ Wait about a minute, then open **http://localhost:8080**. Close the service wind
 To run one service manually: `.\mvnw.cmd -pl product-service spring-boot:run`
 (start `discovery-server` first).
 
+## Deploy to Render
+
+This repository includes a Render Blueprint (`render.yaml`) and a Dockerfile for the full
+microservices deployment. In Render, create a **Blueprint** from this repository and select
+`render.yaml`. The Blueprint creates the public API gateway, private services, and a PostgreSQL
+database. Open the public URL for `farm2home-gateway` after all services are healthy.
+
+Before deploying, ensure the repository root in Render is the folder containing this README,
+`render.yaml`, and `Dockerfile`. The Blueprint uses paid `0.5c-512mb` services and a
+`0.1c-256mb` PostgreSQL instance; Render's free web-service tier cannot host this private
+multi-service setup.
+
+In the Render dashboard:
+
+1. The Blueprint generates `FARM2HOME_AUTH_SECRET` for `farm2home-auth` and shares it with
+   `farm2home-gateway`.
+2. Add a secret file named `password.properties` to `farm2home-auth`, containing admin
+   credentials in `username=password` format (for example, `admin=<your-strong-password>`).
+   The auth service is configured to read `/etc/secrets/password.properties`.
+3. If customer OTP login is needed, add an `sms.properties` secret file to `farm2home-auth`,
+   set `SPRING_CONFIG_IMPORT=optional:file:/etc/secrets/sms.properties`, and enable OTP with
+   `FARM2HOME_CUSTOMER_OTP_ENABLED=true`.
+
+The three data services use separate PostgreSQL schemas (`products`, `orders`, and `delivery`)
+inside the provisioned database. Product images are stored in PostgreSQL, so they persist across
+deploys. Keep the Render database and its backups; the default local H2 files are not used in
+this deployment.
+
 ## Login
 
 Opening the site shows **Welcome to Farm2Home** with two options:

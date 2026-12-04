@@ -1,0 +1,9 @@
+.git
+.idea
+.vscode
+**/target
+**/data
+**/*.log
+auth-service/password.properties
+auth-service/sms.properties
+db.properties

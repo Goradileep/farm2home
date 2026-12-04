@@ -1,0 +1,216 @@
+databases:
+  - name: farm2home-db
+    databaseName: farm2home
+    user: farm2home
+    plan: 0.1c-256mb
+    region: oregon
+
+services:
+  - type: pserv
+    name: farm2home-discovery
+    runtime: docker
+    plan: 0.5c-512mb
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: java -jar /app/discovery-server.jar
+    envVars:
+      - key: EUREKA_INSTANCE_HOSTNAME
+        value: farm2home-discovery
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+
+  - type: pserv
+    name: farm2home-auth
+    runtime: docker
+    plan: 0.5c-512mb
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: java -jar /app/auth-service.jar
+    envVars:
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://farm2home-discovery:8761/eureka/
+      - key: EUREKA_INSTANCE_HOSTNAME
+        value: farm2home-auth
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: FARM2HOME_ADMIN_PASSWORD_FILE
+        value: /etc/secrets/password.properties
+      - key: FARM2HOME_AUTH_SECRET
+        generateValue: true
+
+  - type: pserv
+    name: farm2home-product
+    runtime: docker
+    plan: 0.5c-512mb
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: java -jar /app/product-service.jar
+    envVars:
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://farm2home-discovery:8761/eureka/
+      - key: EUREKA_INSTANCE_HOSTNAME
+        value: farm2home-product
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: farm2home-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: farm2home-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: farm2home-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: farm2home-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: farm2home-db
+          property: database
+      - key: SPRING_JPA_PROPERTIES_HIBERNATE_DEFAULT_SCHEMA
+        value: products
+      - key: SPRING_JPA_PROPERTIES_HIBERNATE_HBM2DDL_CREATE_NAMESPACES
+        value: "true"
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "3"
+      - key: SPRING_H2_CONSOLE_ENABLED
+        value: "false"
+
+  - type: pserv
+    name: farm2home-order
+    runtime: docker
+    plan: 0.5c-512mb
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: java -jar /app/order-service.jar
+    envVars:
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://farm2home-discovery:8761/eureka/
+      - key: EUREKA_INSTANCE_HOSTNAME
+        value: farm2home-order
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: farm2home-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: farm2home-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: farm2home-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: farm2home-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: farm2home-db
+          property: database
+      - key: SPRING_JPA_PROPERTIES_HIBERNATE_DEFAULT_SCHEMA
+        value: orders
+      - key: SPRING_JPA_PROPERTIES_HIBERNATE_HBM2DDL_CREATE_NAMESPACES
+        value: "true"
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "3"
+      - key: SPRING_H2_CONSOLE_ENABLED
+        value: "false"
+
+  - type: pserv
+    name: farm2home-delivery
+    runtime: docker
+    plan: 0.5c-512mb
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: java -jar /app/delivery-service.war
+    envVars:
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://farm2home-discovery:8761/eureka/
+      - key: EUREKA_INSTANCE_HOSTNAME
+        value: farm2home-delivery
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: farm2home-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: farm2home-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: farm2home-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: farm2home-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: farm2home-db
+          property: database
+      - key: SPRING_JPA_PROPERTIES_HIBERNATE_DEFAULT_SCHEMA
+        value: delivery
+      - key: SPRING_JPA_PROPERTIES_HIBERNATE_HBM2DDL_CREATE_NAMESPACES
+        value: "true"
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "3"
+      - key: SPRING_H2_CONSOLE_ENABLED
+        value: "false"
+
+  - type: pserv
+    name: farm2home-web
+    runtime: docker
+    plan: 0.5c-512mb
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: java -jar /app/web-ui.war
+    envVars:
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://farm2home-discovery:8761/eureka/
+      - key: EUREKA_INSTANCE_HOSTNAME
+        value: farm2home-web
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+
+  - type: web
+    name: farm2home-gateway
+    runtime: docker
+    plan: 0.5c-512mb
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    dockerCommand: java -jar /app/api-gateway.jar
+    envVars:
+      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+        value: http://farm2home-discovery:8761/eureka/
+      - key: EUREKA_INSTANCE_HOSTNAME
+        value: farm2home-gateway
+      - key: EUREKA_INSTANCE_PREFER_IP_ADDRESS
+        value: "false"
+      - key: FARM2HOME_AUTH_SECRET
+        fromService:
+          name: farm2home-auth
+          type: pserv
+          envVarKey: FARM2HOME_AUTH_SECRET
